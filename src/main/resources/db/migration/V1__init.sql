@@ -11,12 +11,12 @@ CREATE TABLE booking (
     id UUID PRIMARY KEY,
     barber_id BIGINT NOT NULL REFERENCES barber(id),
     customer_name VARCHAR(100) NOT NULL,
-    phone VARCHAR(32) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    start_time TIMESTAMPTZ NOT NULL,
-    end_time TIMESTAMPTZ NOT NULL,
+    customer_phone VARCHAR(32) NOT NULL,
+    customer_email VARCHAR(255) NOT NULL,
+    date_time TIMESTAMPTZ NOT NULL,
+    comment TEXT,
     status booking_status NOT NULL DEFAULT 'PENDING',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE UNIQUE INDEX uq_booking_slot ON booking (barber_id, start_time);
+CREATE UNIQUE INDEX uq_booking_slot ON booking (barber_id, date_time);
