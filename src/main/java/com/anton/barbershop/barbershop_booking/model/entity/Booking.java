@@ -10,7 +10,7 @@ import java.util.UUID;
 @Table(name = "booking")
 public class Booking {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private UUID id;
 
     @ManyToOne
@@ -34,6 +34,7 @@ public class Booking {
     private String comment;
 
     @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "booking_status")
     private BookingStatus status = BookingStatus.PENDING;
 
     @Column(name = "created_at", nullable = false, updatable = false)
