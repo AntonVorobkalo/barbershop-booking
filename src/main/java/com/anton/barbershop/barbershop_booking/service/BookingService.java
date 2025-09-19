@@ -12,6 +12,8 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -31,8 +33,33 @@ public class BookingService {
 
     public BookingResponse createBooking(BookingRequest bookingRequest) {
         Barber barber = barberRepository.findById(bookingRequest.getBarberId()).orElseThrow(() -> new RuntimeException("Barber not found"));
+
+        // 2. Проверяем рабочее время
+        LocalTime time = bookingRequest.getDateTime().toLocalTime();
+        if (time.isBefore(LocalTime.of(10, 0)) || time.isAfter(LocalTime.of(21, 0))) {
+            throw new IllegalArgumentException("Barber works from 10:00 to 22:00");
+        }
+
+        // 3. Проверяем, что время кратно 1 часу
+        if (time.getMinute() != 0) {
+            throw new IllegalArgumentException("Bookings must be on the hour (10:00, 11:00, etc.)");
+        }
+
+        // 4. Проверяем, что слот свободен
+        boolean exists = bookingRepository.existsByBarberIdAndDateTime(bookingRequest.getBarberId(), bookingRequest.getDateTime());
+        if (exists) {
+            throw new IllegalArgumentException("This time slot is already booked");
+        }
+
+        // 5. Проверяем, что дата не в прошлом
+        if (bookingRequest.getDateTime().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("Cannot book in the past");
+        }
+
         Booking booking = bookingMapper.toEntity(bookingRequest, barber);
+
         Booking savedBooking = bookingRepository.save(booking);
+
         return bookingMapper.toResponse(savedBooking);
     }
 
