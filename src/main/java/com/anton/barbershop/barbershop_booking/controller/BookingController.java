@@ -3,6 +3,7 @@ package com.anton.barbershop.barbershop_booking.controller;
 import com.anton.barbershop.barbershop_booking.dto.Booking.BookingRequest;
 import com.anton.barbershop.barbershop_booking.dto.Booking.BookingResponse;
 import com.anton.barbershop.barbershop_booking.service.BookingService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,7 @@ public class BookingController {
     }
 
     @PostMapping
-    public ResponseEntity<BookingResponse> createBooking(@RequestBody BookingRequest request) {
+    public ResponseEntity<BookingResponse> createBooking(@Valid @RequestBody BookingRequest request) {
         return ResponseEntity.ok(bookingService.createBooking(request));
     }
 

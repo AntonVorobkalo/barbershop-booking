@@ -1,13 +1,29 @@
 package com.anton.barbershop.barbershop_booking.dto.Booking;
 
+import jakarta.validation.constraints.*;
+
 import java.time.LocalDateTime;
 
 public class BookingRequest {
+    @NotNull(message = "Barber ID обязателен")
     private Long barberId;
+
+    @NotBlank(message = "Имя пользователя обязательно")
     private String customerName;
+
+    @NotBlank(message = "Почта пользователя обязательна")
+    @Email(message = "Неверный email")
     private String customerEmail;
+
+    @NotBlank(message = "Телефон обязателен")
+    @Pattern(regexp = "\\+?[0-9]{10,15}", message = "Телефон должен быть в формате +71234567890")
     private String customerPhone;
+
+    @NotNull(message = "Дата и время обязательны")
+    @Future(message = "Дата и время должны быть в будущем")
     private LocalDateTime dateTime;
+
+    @Size(max = 255, message = "Комментарий не должен превышать 255 символов")
     private String comment;
 
     public BookingRequest() {}
